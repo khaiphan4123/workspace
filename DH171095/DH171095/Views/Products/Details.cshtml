@@ -1,0 +1,37 @@
+@model DH171095.Models.Product
+
+@{
+    ViewBag.Title = "Chi tiết sản phẩm";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-md-4">
+            @if (!string.IsNullOrEmpty(Model.ProductImage))
+            {
+                <img src="@Url.Content(Model.ProductImage)" alt="@Model.ProductName" class="img-responsive" style="max-width: 100%;" />
+            }
+        </div>
+        <div class="col-md-8">
+            <h2>@Model.ProductName</h2>
+            <p><strong>Danh mục:</strong> @Model.Category.CategoryName</p>
+            <p><strong>Giá:</strong> <span class="product-price">@Model.ProductPrice.ToString("N0") đ</span></p>
+            <p><strong>Số lượng tồn:</strong> @(Model.ProDetails != null ? Model.ProDetails.Sum(pd => pd.RemainQuantity) : 0)</p>
+            <p><strong>Đã bán:</strong> @(Model.ProDetails != null ? Model.ProDetails.Sum(pd => pd.SoldQuantity) : 0)</p>
+            <hr />
+            <h4>Mô tả</h4>
+            <p>@Model.ProductDescription</p>
+            <hr />
+            @using (Html.BeginForm("AddToCart", "Cart", FormMethod.Post))
+            {
+                <div class="form-group">
+                    <label>Số lượng:</label>
+                    <input type="number" name="quantity" value="1" min="1" max="@(Model.ProDetails != null ? Model.ProDetails.Sum(pd => pd.RemainQuantity) : 1)" class="form-control" style="width: 100px;" />
+                </div>
+                <input type="hidden" name="id" value="@Model.ProductID" />
+                <button type="submit" class="btn btn-success btn-lg">Thêm vào giỏ hàng</button>
+            }
+        </div>
+    </div>
+</div>
+

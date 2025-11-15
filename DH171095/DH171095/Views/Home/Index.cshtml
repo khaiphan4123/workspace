@@ -1,0 +1,29 @@
+﻿@model DH171095.Models.ViewModal.HomeProductVM
+@{
+    ViewBag.Title = "Home Page";
+    <link rel="stylesheet" type="text/css" href="~/Content/myStyle/CustomerHome.css" />
+}
+
+<section class="container-fluid banner">
+    <div class="banner-container">
+        <h2>Chào mừng đến trang E-commerce</h2>
+        <p>Mua sắm trực tiếp với hàng nghìn sản phẩm đa dạng và chất lượng</p>
+        <a href="#" class="btnBanner">Bắt đầu mua sắm</a>
+    </div>
+
+</section>
+
+<section class="container-fluid searchProd">
+    <h2>Tìm kiếm sản phẩm</h2>
+    @using (Html.BeginForm("Search", "Products", FormMethod.Get))
+     {
+        <div class="form-group search-container">
+            <input type="text" name="searchString" class="search-input" placeholder="Nhập tên, mô tả hoặc chủng loại sản phẩm" />
+            <button type="submit" class="search-button">Tìm kiếm</button>
+        </div>
+     }
+</section>
+<hr />
+@Html.Partial("_PVFeatureProduct", Model)
+
+@Html.Partial("_PVNewProduct", Model)

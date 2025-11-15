@@ -1,0 +1,71 @@
+@model DH171095.Models.ViewModal.RegisterVM
+@{
+    ViewBag.Title = "Đăng ký tài khoản";
+    Layout = "~/Views/Shared/_MasterLayout.cshtml";
+}
+
+<link href="~/Content/myStyle/CustomerHome.css" rel="stylesheet" />
+
+<div class="account-page">
+    <div class="account-container register-container">
+        <h2 class="account-title">Đăng ký tài khoản</h2>
+        
+        @using (Html.BeginForm("Register", "Account", FormMethod.Post, new { @class = "account-form" }))
+        {
+            @Html.AntiForgeryToken()
+            @Html.ValidationSummary(true, "", new { @class = "text-danger validation-summary" })
+            
+            <div class="form-group">
+                @Html.LabelFor(model => model.UserName, new { @class = "form-label" })
+                @Html.TextBoxFor(model => model.UserName, new { @class = "form-control", placeholder = "Nhập tên đăng nhập" })
+                @Html.ValidationMessageFor(model => model.UserName, "", new { @class = "text-danger" })
+            </div>
+            
+            <div class="form-group">
+                @Html.LabelFor(model => model.Password, new { @class = "form-label" })
+                @Html.PasswordFor(model => model.Password, new { @class = "form-control", placeholder = "Nhập mật khẩu" })
+                @Html.ValidationMessageFor(model => model.Password, "", new { @class = "text-danger" })
+            </div>
+            
+            <div class="form-group">
+                @Html.LabelFor(model => model.ConfirmPassword, new { @class = "form-label" })
+                @Html.PasswordFor(model => model.ConfirmPassword, new { @class = "form-control", placeholder = "Xác nhận mật khẩu" })
+                @Html.ValidationMessageFor(model => model.ConfirmPassword, "", new { @class = "text-danger" })
+            </div>
+            
+            <div class="form-group">
+                @Html.LabelFor(model => model.CustomerName, new { @class = "form-label" })
+                @Html.TextBoxFor(model => model.CustomerName, new { @class = "form-control", placeholder = "Nhập họ tên" })
+                @Html.ValidationMessageFor(model => model.CustomerName, "", new { @class = "text-danger" })
+            </div>
+            
+            <div class="form-group">
+                @Html.LabelFor(model => model.CustomerPhone, new { @class = "form-label" })
+                @Html.TextBoxFor(model => model.CustomerPhone, new { @class = "form-control", placeholder = "Nhập số điện thoại" })
+                @Html.ValidationMessageFor(model => model.CustomerPhone, "", new { @class = "text-danger" })
+            </div>
+            
+            <div class="form-group">
+                @Html.LabelFor(model => model.CustomerEmail, new { @class = "form-label" })
+                @Html.TextBoxFor(model => model.CustomerEmail, new { @class = "form-control", type = "email", placeholder = "Nhập email" })
+                @Html.ValidationMessageFor(model => model.CustomerEmail, "", new { @class = "text-danger" })
+            </div>
+            
+            <div class="form-group">
+                @Html.LabelFor(model => model.CustomerAddress, new { @class = "form-label" })
+                @Html.TextBoxFor(model => model.CustomerAddress, new { @class = "form-control", placeholder = "Nhập địa chỉ" })
+                @Html.ValidationMessageFor(model => model.CustomerAddress, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="form-group">
+                <input type="submit" value="Đăng ký" class="btn btn-primary account-submit-btn" />
+            </div>
+            
+            <div class="account-footer">
+                <p>Bạn đã có tài khoản? <a href="@Url.Action("Login", "Account")" class="account-link">Đăng nhập</a></p>
+            </div>
+        }
+    </div>
+</div>
+
+

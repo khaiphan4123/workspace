@@ -1,0 +1,13 @@
+@model List<DH171095.Models.Category>
+
+<ul class="navbar-nav flex-grow-1">
+    <li>@Html.ActionLink("Trang chủ", "Index", "Home", new { area = "" }, new { @class = "nav-link" })</li>
+    @if (Model != null && Model.Any())
+    {
+        foreach (var category in Model)
+        {
+            <li>@Html.ActionLink(category.CategoryName, "ProductsByCategory", "Products", new { categoryId = category.CategoryID }, new { @class = "nav-link" })</li>
+        }
+    }
+</ul>
+

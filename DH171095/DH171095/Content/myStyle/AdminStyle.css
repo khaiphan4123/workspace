@@ -1,0 +1,461 @@
+/* Admin Panel Styles - Simple Black and White Theme */
+
+/* General Admin Page Styles */
+.admin-page {
+    padding: 20px;
+}
+
+.admin-page h2 {
+    color: #333;
+    font-weight: 600;
+    margin-bottom: 25px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #333;
+}
+
+.admin-page h2.bg-success {
+    background-color: #333 !important;
+    color: #fff;
+    padding: 12px 20px;
+    margin-bottom: 20px;
+    border-bottom: none;
+    border-radius: 4px;
+}
+
+/* Dashboard Cards */
+.admin-page .card {
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+    transition: box-shadow 0.3s;
+}
+
+.admin-page .card:hover {
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+.admin-page .card-body {
+    padding: 20px;
+}
+
+.admin-page .card-title {
+    color: #666;
+    font-size: 0.95rem;
+    font-weight: 500;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.admin-page .card h3 {
+    color: #333;
+    font-size: 2rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+/* Buttons */
+.admin-page .btn {
+    border-radius: 4px;
+    font-weight: 500;
+    transition: all 0.3s;
+    border: 1px solid #ddd;
+}
+
+.admin-page .btn-primary {
+    background-color: #333;
+    border-color: #333;
+    color: #fff;
+}
+
+.admin-page .btn-primary:hover {
+    background-color: #555;
+    border-color: #555;
+    color: #fff;
+}
+
+.admin-page .btn-success {
+    background-color: #28a745;
+    border-color: #28a745;
+    color: #fff;
+}
+
+.admin-page .btn-success:hover {
+    background-color: #218838;
+    border-color: #218838;
+    color: #fff;
+}
+
+.admin-page .btn-danger {
+    background-color: #dc3545;
+    border-color: #dc3545;
+    color: #fff;
+}
+
+.admin-page .btn-danger:hover {
+    background-color: #c82333;
+    border-color: #c82333;
+    color: #fff;
+}
+
+.admin-page .btn-sm {
+    padding: 5px 10px;
+    font-size: 0.875rem;
+    margin-right: 5px;
+}
+
+/* Forms */
+.admin-page .form-group {
+    margin-bottom: 20px;
+}
+
+.admin-page .form-control {
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 10px 15px;
+    font-size: 0.95rem;
+    transition: border-color 0.3s;
+}
+
+.admin-page .form-control:focus {
+    outline: none;
+    border-color: #333;
+    box-shadow: 0 0 0 2px rgba(51, 51, 51, 0.1);
+}
+
+.admin-page label {
+    font-weight: 500;
+    color: #333;
+    margin-bottom: 8px;
+    display: block;
+}
+
+/* Search Container */
+.admin-page .search-container {
+    padding: 20px;
+    background-color: #f9f9f9;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    margin-bottom: 20px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.admin-page .search-container .form-control {
+    flex: 1;
+    min-width: 200px;
+}
+
+.admin-page .order-container {
+    padding: 15px;
+    background-color: #f9f9f9;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.admin-page .order-container a {
+    color: #333;
+    text-decoration: none;
+    margin: 0 10px;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.admin-page .order-container a:hover {
+    color: #555;
+    text-decoration: underline;
+}
+
+/* Badges */
+.admin-page .badge {
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.admin-page .badge.bg-secondary {
+    background-color: #6c757d !important;
+    color: #fff;
+}
+
+/* Action Links */
+.admin-page .action-links {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+}
+
+/* Validation Messages */
+.admin-page .text-danger {
+    color: #dc3545;
+    font-size: 0.85rem;
+    margin-top: 5px;
+    display: block;
+}
+
+.admin-page .validation-summary {
+    background-color: #f8d7da;
+    border: 1px solid #f5c6cb;
+    border-radius: 4px;
+    padding: 10px;
+    margin-bottom: 20px;
+    color: #721c24;
+}
+
+.admin-page .validation-summary ul {
+    margin: 0;
+    padding-left: 20px;
+}
+
+/* Details View */
+.admin-page .dl-horizontal {
+    background-color: #f9f9f9;
+    padding: 20px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+.admin-page .dl-horizontal dt {
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 10px;
+    margin-top: 15px;
+}
+
+.admin-page .dl-horizontal dt:first-child {
+    margin-top: 0;
+}
+
+.admin-page .dl-horizontal dd {
+    color: #666;
+    margin-left: 0;
+    margin-bottom: 10px;
+}
+
+/* Pagination in Admin */
+.admin-page .pagination-container {
+    margin: 30px 0;
+    text-align: center;
+}
+
+/* Empty State */
+.admin-page .no-data {
+    text-align: center;
+    padding: 40px 20px;
+    color: #666;
+    font-size: 1.1rem;
+}
+
+/* Chart Styles */
+.admin-page canvas {
+    max-width: 100%;
+    height: auto !important;
+}
+
+.admin-page .card-body canvas {
+    margin-top: 15px;
+}
+
+/* Status Update Form */
+.admin-page .status-update-form {
+    margin: 0;
+    padding: 0;
+}
+
+.admin-page .status-select {
+    min-width: 150px;
+    padding: 5px 10px;
+    font-size: 0.9rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    background-color: #fff;
+    cursor: pointer;
+    transition: border-color 0.3s;
+}
+
+.admin-page .status-select:hover {
+    border-color: #333;
+}
+
+.admin-page .status-select:focus {
+    outline: none;
+    border-color: #333;
+    box-shadow: 0 0 0 2px rgba(51, 51, 51, 0.1);
+}
+
+.admin-page table .status-select {
+    margin: 0;
+}
+
+/* Order Details - Equal Height Cards */
+.admin-page .row {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.admin-page .row > [class*="col-"] {
+    display: flex;
+    flex-direction: column;
+}
+
+.admin-page .row .card {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    height: 100%;
+}
+
+.admin-page .row .card .card-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Product Image in Table */
+.admin-page table .product-image-cell {
+    width: 120px;
+    text-align: center;
+    vertical-align: middle;
+    padding: 10px !important;
+}
+
+.admin-page .product-image-wrapper-table {
+    width: 100px;
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    background-color: #f9f9f9;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.admin-page .product-image-wrapper-table img {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+}
+
+.admin-page .product-image-wrapper-table .text-muted {
+    font-size: 0.85rem;
+    color: #999;
+}
+
+/* Form Create/Edit Pages */
+.admin-page .form-horizontal {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.admin-page .form-horizontal hr {
+    margin: 20px 0;
+    border-color: #ddd;
+}
+
+.admin-page .form-horizontal .form-group {
+    margin-bottom: 20px;
+}
+
+.admin-page .form-horizontal .control-label {
+    font-weight: 500;
+    color: #333;
+    padding-top: 7px;
+}
+
+.admin-page .form-horizontal .col-md-10 {
+    padding-left: 15px;
+}
+
+.admin-page .form-horizontal .col-md-offset-2 {
+    margin-left: 16.66666667%;
+}
+
+.admin-page .form-horizontal small.text-muted {
+    display: block;
+    margin-top: 5px;
+    font-size: 0.85rem;
+    color: #666;
+}
+
+.admin-page .form-horizontal input[type="file"] {
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    background-color: #fff;
+    width: 100%;
+    max-width: 400px;
+}
+
+.admin-page .form-horizontal img {
+    max-width: 200px;
+    max-height: 200px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 5px;
+    background-color: #fff;
+    margin-bottom: 10px;
+}
+
+.admin-page .form-horizontal .btn {
+    margin-right: 10px;
+    padding: 10px 20px;
+    font-weight: 500;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .admin-page {
+        padding: 15px;
+    }
+    
+    .admin-page .search-container {
+        flex-direction: column;
+    }
+    
+    .admin-page .search-container .form-control {
+        width: 100%;
+    }
+    
+    .admin-page .order-container {
+        font-size: 0.9rem;
+    }
+    
+    .admin-page .order-container a {
+        display: block;
+        margin: 5px 0;
+    }
+    
+    .admin-page canvas {
+        max-height: 250px !important;
+    }
+    
+    .admin-page table .product-image-cell {
+        width: 80px;
+    }
+    
+    .admin-page .product-image-wrapper-table {
+        width: 70px;
+        height: 70px;
+    }
+    
+    .admin-page .form-horizontal .col-md-offset-2 {
+        margin-left: 0;
+    }
+    
+    .admin-page .form-horizontal .control-label {
+        padding-top: 0;
+        margin-bottom: 5px;
+    }
+}
+

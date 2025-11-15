@@ -1,0 +1,39 @@
+@model List<DH171095.Models.Product>
+
+@if (Model != null && Model.Any())
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Tên sản phẩm</th>
+                <th>Hình ảnh</th>
+                <th>Giá</th>
+                <th>Số lượng tồn</th>
+                <th>Danh mục</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var product in Model)
+            {
+                var totalStock = product.ProDetails != null ? product.ProDetails.Sum(pd => pd.RemainQuantity) : 0;
+                <tr>
+                    <td>@product.ProductName</td>
+                    <td>
+                        @if (!string.IsNullOrEmpty(product.ProductImage))
+                        {
+                            <img src="@Url.Content(product.ProductImage)" alt="@product.ProductName" style="max-height: 50px;" />
+                        }
+                    </td>
+                    <td>@product.ProductPrice.ToString("N0")</td>
+                    <td>@totalStock</td>
+                    <td>@product.Category.CategoryName</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>Không có sản phẩm nào trong kho.</p>
+}
+

@@ -1,0 +1,34 @@
+@model DH171095.Models.Customer
+
+@{
+    ViewBag.Title = "Chi tiết khách hàng";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h2>Chi tiết khách hàng</h2>
+
+<div>
+    <h3>Thông tin khách hàng</h3>
+    <dl class="dl-horizontal">
+        <dt>Tên khách hàng</dt>
+        <dd>@Model.CustomerName</dd>
+        <dt>Email</dt>
+        <dd>@Model.CustomerEmail</dd>
+        <dt>Số điện thoại</dt>
+        <dd>@Model.CustomerPhone</dd>
+        <dt>Địa chỉ</dt>
+        <dd>@Model.CustomerAddress</dd>
+        <dt>Tên đăng nhập</dt>
+        <dd>@Model.Username</dd>
+    </dl>
+</div>
+
+<div>
+    <h3>Danh sách đơn hàng</h3>
+    @Html.Partial("_PVOrderList", Model.Orders)
+</div>
+
+<p>
+    @Html.ActionLink("Quay lại", "Index", null, new { @class = "btn btn-default" })
+</p>
+

@@ -1,0 +1,44 @@
+@model DH171095.Models.Customer
+
+@{
+    ViewBag.Title = "Hồ sơ khách hàng";
+    Layout = "~/Views/Shared/_MasterLayout.cshtml";
+}
+
+<link href="~/Content/myStyle/CustomerHome.css" rel="stylesheet" />
+
+<div class="account-page profile-page">
+    <div class="account-container profile-container">
+        <h2 class="account-title">Hồ sơ khách hàng</h2>
+        
+        <div class="profile-content">
+            <dl class="profile-info">
+                <div class="profile-info-row">
+                    <dt>Tên khách hàng:</dt>
+                    <dd>@Model.CustomerName</dd>
+                </div>
+
+                <div class="profile-info-row">
+                    <dt>Email:</dt>
+                    <dd>@Model.CustomerEmail</dd>
+                </div>
+
+                <div class="profile-info-row">
+                    <dt>Số điện thoại:</dt>
+                    <dd>@Model.CustomerPhone</dd>
+                </div>
+
+                <div class="profile-info-row">
+                    <dt>Địa chỉ:</dt>
+                    <dd>@Model.CustomerAddress</dd>
+                </div>
+
+                <div class="profile-info-row">
+                    <dt>Tên đăng nhập:</dt>
+                    <dd>@Model.Username</dd>
+                </div>
+            </dl>
+        </div>
+    </div>
+</div>
+

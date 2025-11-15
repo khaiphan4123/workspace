@@ -1,0 +1,103 @@
+@model DH171095.Models.Order
+
+@{
+    ViewBag.Title = "Chi tiết đơn hàng";
+    Layout = "~/Views/Shared/_MasterLayout.cshtml";
+}
+
+<link href="~/Content/myStyle/CustomerHome.css" rel="stylesheet" />
+
+<div class="order-details-page">
+    <h2 class="order-details-title">Hóa đơn mua hàng</h2>
+
+    <div class="order-details-container">
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card order-info-card">
+                    <div class="card-body">
+                        <h3 class="section-title">Thông tin khách hàng</h3>
+                        <dl class="order-info-list">
+                            <div class="info-row">
+                                <dt>Tên khách hàng:</dt>
+                                <dd>@Model.Customer.CustomerName</dd>
+                            </div>
+                            <div class="info-row">
+                                <dt>Email:</dt>
+                                <dd>@Model.Customer.CustomerEmail</dd>
+                            </div>
+                            <div class="info-row">
+                                <dt>Số điện thoại:</dt>
+                                <dd>@Model.Customer.CustomerPhone</dd>
+                            </div>
+                            <div class="info-row">
+                                <dt>Địa chỉ giao hàng:</dt>
+                                <dd>@Model.AddressDelivery</dd>
+                            </div>
+                        </dl>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6">
+                <div class="card order-info-card">
+                    <div class="card-body">
+                        <h3 class="section-title">Thông tin đơn hàng</h3>
+                        <dl class="order-info-list">
+                            <div class="info-row">
+                                <dt>Mã đơn hàng:</dt>
+                                <dd>@Model.OrderID</dd>
+                            </div>
+                            <div class="info-row">
+                                <dt>Ngày đặt:</dt>
+                                <dd>@Model.OrderDate.ToString("dd/MM/yyyy HH:mm")</dd>
+                            </div>
+                            <div class="info-row">
+                                <dt>Trạng thái:</dt>
+                                <dd>
+                                    <span class="status-badge">@Model.PaymentStatus</span>
+                                </dd>
+                            </div>
+                            <div class="info-row">
+                                <dt>Tổng tiền:</dt>
+                                <dd class="total-amount">@Model.TotalAmount.ToString("N0") đ</dd>
+                            </div>
+                        </dl>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="order-items-section">
+            <h3 class="section-title">Chi tiết đơn hàng</h3>
+            <table class="table order-items-table">
+                <thead>
+                    <tr>
+                        <th>Sản phẩm</th>
+                        <th class="text-center">Số lượng</th>
+                        <th class="text-right">Đơn giá</th>
+                        <th class="text-right">Thành tiền</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var detail in Model.OrderDetails)
+                    {
+                        <tr>
+                            <td class="product-name-cell">@(detail.ProDetail?.Product?.ProductName ?? "N/A")</td>
+                            <td class="text-center">@detail.Quantity</td>
+                            <td class="text-right">@detail.UnitPrice.ToString("N0") đ</td>
+                            <td class="text-right">@((detail.Quantity * detail.UnitPrice).ToString("N0")) đ</td>
+                        </tr>
+                    }
+                    <tr class="order-total-row">
+                        <td colspan="3" class="text-right"><strong>Tổng tiền:</strong></td>
+                        <td class="text-right order-total-amount">@Model.TotalAmount.ToString("N0") đ</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="order-actions">
+            @Html.ActionLink("Quay lại", "OrderHistory", null, new { @class = "btn btn-secondary" })
+        </div>
+    </div>
+</div>

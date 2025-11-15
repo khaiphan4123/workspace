@@ -1,0 +1,213 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\kiemp\\Downloads\\BE\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{6052A87C-4578-4FAA-8B9B-48FBF803EC59}|DH171095\\DH171095.csproj|c:\\users\\kiemp\\downloads\\be\\dh171095\\views\\shared\\_masterlayout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{6052A87C-4578-4FAA-8B9B-48FBF803EC59}|DH171095\\DH171095.csproj|solutionrelative:dh171095\\views\\shared\\_masterlayout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6052A87C-4578-4FAA-8B9B-48FBF803EC59}|DH171095\\DH171095.csproj|C:\\Users\\kiemp\\Downloads\\BE\\dh171095\\web.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}",
+      "RelativeMoniker": "D:0:0:{6052A87C-4578-4FAA-8B9B-48FBF803EC59}|DH171095\\DH171095.csproj|solutionrelative:dh171095\\web.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6052A87C-4578-4FAA-8B9B-48FBF803EC59}|DH171095\\DH171095.csproj|C:\\Users\\kiemp\\Downloads\\BE\\dh171095\\models\\viewmodal\\checkoutvm.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6052A87C-4578-4FAA-8B9B-48FBF803EC59}|DH171095\\DH171095.csproj|solutionrelative:dh171095\\models\\viewmodal\\checkoutvm.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6052A87C-4578-4FAA-8B9B-48FBF803EC59}|DH171095\\DH171095.csproj|C:\\Users\\kiemp\\Downloads\\BE\\dh171095\\models\\viewmodal\\cartservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6052A87C-4578-4FAA-8B9B-48FBF803EC59}|DH171095\\DH171095.csproj|solutionrelative:dh171095\\models\\viewmodal\\cartservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6052A87C-4578-4FAA-8B9B-48FBF803EC59}|DH171095\\DH171095.csproj|C:\\Users\\kiemp\\Downloads\\BE\\dh171095\\areas\\admin\\views\\categories\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{6052A87C-4578-4FAA-8B9B-48FBF803EC59}|DH171095\\DH171095.csproj|solutionrelative:dh171095\\areas\\admin\\views\\categories\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6052A87C-4578-4FAA-8B9B-48FBF803EC59}|DH171095\\DH171095.csproj|C:\\Users\\kiemp\\Downloads\\BE\\dh171095\\areas\\admin\\views\\categories\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{6052A87C-4578-4FAA-8B9B-48FBF803EC59}|DH171095\\DH171095.csproj|solutionrelative:dh171095\\areas\\admin\\views\\categories\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6052A87C-4578-4FAA-8B9B-48FBF803EC59}|DH171095\\DH171095.csproj|C:\\Users\\kiemp\\Downloads\\BE\\dh171095\\areas\\admin\\adminarearegistration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6052A87C-4578-4FAA-8B9B-48FBF803EC59}|DH171095\\DH171095.csproj|solutionrelative:dh171095\\areas\\admin\\adminarearegistration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6052A87C-4578-4FAA-8B9B-48FBF803EC59}|DH171095\\DH171095.csproj|C:\\Users\\kiemp\\Downloads\\BE\\dh171095\\models\\model1.edmx||{C99AEA30-8E36-4515-B76F-496F5A48A6AA}|",
+      "RelativeMoniker": "D:0:0:{6052A87C-4578-4FAA-8B9B-48FBF803EC59}|DH171095\\DH171095.csproj|solutionrelative:dh171095\\models\\model1.edmx||{C99AEA30-8E36-4515-B76F-496F5A48A6AA}|"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 11,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:134:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:132:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:131:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:133:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{eefa5220-e298-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{d78612c7-9962-4b83-95d9-268046dad23a}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{34e76e81-ee4a-11d0-ae2e-00a0c90fffc3}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{3fd5e0cc-709a-4f8c-94c3-7f0f8dff5bb2}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{b1e99781-ab81-11d0-b683-00aa00a3ee26}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "_MasterLayout.cshtml",
+              "DocumentMoniker": "C:\\Users\\kiemp\\Downloads\\BE\\DH171095\\Views\\Shared\\_MasterLayout.cshtml",
+              "RelativeDocumentMoniker": "DH171095\\Views\\Shared\\_MasterLayout.cshtml",
+              "ToolTip": "C:\\Users\\kiemp\\Downloads\\BE\\DH171095\\Views\\Shared\\_MasterLayout.cshtml",
+              "RelativeToolTip": "DH171095\\Views\\Shared\\_MasterLayout.cshtml",
+              "ViewState": "AgIAAMMAAAAAAAAAAAAAAMMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-14T13:49:02.677Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Web.config",
+              "DocumentMoniker": "C:\\Users\\kiemp\\Downloads\\BE\\DH171095\\Web.config",
+              "RelativeDocumentMoniker": "DH171095\\Web.config",
+              "ToolTip": "C:\\Users\\kiemp\\Downloads\\BE\\DH171095\\Web.config",
+              "RelativeToolTip": "DH171095\\Web.config",
+              "ViewState": "AgIAADcAAAAAAAAAAAAAADkAAAASAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000601|",
+              "WhenOpened": "2025-11-12T06:15:53.638Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "CheckoutVM.cs",
+              "DocumentMoniker": "C:\\Users\\kiemp\\Downloads\\BE\\DH171095\\Models\\ViewModal\\CheckoutVM.cs",
+              "RelativeDocumentMoniker": "DH171095\\Models\\ViewModal\\CheckoutVM.cs",
+              "ToolTip": "C:\\Users\\kiemp\\Downloads\\BE\\DH171095\\Models\\ViewModal\\CheckoutVM.cs",
+              "RelativeToolTip": "DH171095\\Models\\ViewModal\\CheckoutVM.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-12T03:12:46.856Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "CartService.cs",
+              "DocumentMoniker": "C:\\Users\\kiemp\\Downloads\\BE\\DH171095\\Models\\ViewModal\\CartService.cs",
+              "RelativeDocumentMoniker": "DH171095\\Models\\ViewModal\\CartService.cs",
+              "ToolTip": "C:\\Users\\kiemp\\Downloads\\BE\\DH171095\\Models\\ViewModal\\CartService.cs",
+              "RelativeToolTip": "DH171095\\Models\\ViewModal\\CartService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-12T03:12:39.152Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\kiemp\\Downloads\\BE\\DH171095\\Areas\\Admin\\Views\\Categories\\Index.cshtml",
+              "RelativeDocumentMoniker": "DH171095\\Areas\\Admin\\Views\\Categories\\Index.cshtml",
+              "ToolTip": "C:\\Users\\kiemp\\Downloads\\BE\\DH171095\\Areas\\Admin\\Views\\Categories\\Index.cshtml",
+              "RelativeToolTip": "DH171095\\Areas\\Admin\\Views\\Categories\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-12T03:12:08.849Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "C:\\Users\\kiemp\\Downloads\\BE\\DH171095\\Areas\\Admin\\Views\\Categories\\Create.cshtml",
+              "RelativeDocumentMoniker": "DH171095\\Areas\\Admin\\Views\\Categories\\Create.cshtml",
+              "ToolTip": "C:\\Users\\kiemp\\Downloads\\BE\\DH171095\\Areas\\Admin\\Views\\Categories\\Create.cshtml",
+              "RelativeToolTip": "DH171095\\Areas\\Admin\\Views\\Categories\\Create.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAcAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-12T03:12:09.225Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "AdminAreaRegistration.cs",
+              "DocumentMoniker": "C:\\Users\\kiemp\\Downloads\\BE\\DH171095\\Areas\\Admin\\AdminAreaRegistration.cs",
+              "RelativeDocumentMoniker": "DH171095\\Areas\\Admin\\AdminAreaRegistration.cs",
+              "ToolTip": "C:\\Users\\kiemp\\Downloads\\BE\\DH171095\\Areas\\Admin\\AdminAreaRegistration.cs",
+              "RelativeToolTip": "DH171095\\Areas\\Admin\\AdminAreaRegistration.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-12T03:12:09.228Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Model1.edmx [Diagram1]",
+              "DocumentMoniker": "C:\\Users\\kiemp\\Downloads\\BE\\DH171095\\Models\\Model1.edmx",
+              "RelativeDocumentMoniker": "DH171095\\Models\\Model1.edmx",
+              "ToolTip": "C:\\Users\\kiemp\\Downloads\\BE\\DH171095\\Models\\Model1.edmx [Diagram1]",
+              "RelativeToolTip": "DH171095\\Models\\Model1.edmx [Diagram1]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001116|",
+              "WhenOpened": "2025-11-12T03:12:09.229Z",
+              "EditorCaption": " [Diagram1]"
+            }
+          ]
+        },
+        {
+          "DockedWidth": 723,
+          "SelectedChildIndex": -1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{a80febb4-e7e0-4147-b476-21aaf2453969}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{004be353-6879-467c-9d1e-9ac23cdf6d49}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

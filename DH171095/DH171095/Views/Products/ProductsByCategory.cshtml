@@ -1,0 +1,62 @@
+@model PagedList.IPagedList<DH171095.Models.Product>
+@using PagedList.Mvc
+
+@{
+    ViewBag.Title = ViewBag.CategoryName;
+}
+
+<link href="~/Content/myStyle/CustomerHome.css" rel="stylesheet" />
+
+<div class="category-page">
+    <h2 class="category-title">@ViewBag.CategoryName</h2>
+    
+    <div class="sort-options">
+        <span class="sort-label">Sắp xếp:</span>
+        @Html.ActionLink("Tên A-Z", "ProductsByCategory", new { categoryId = ViewBag.CategoryId, sortOrder = "name_asc" }, new { @class = ViewBag.SortOrder == "name_asc" ? "sort-link active" : "sort-link" })
+        <span class="sort-separator">|</span>
+        @Html.ActionLink("Tên Z-A", "ProductsByCategory", new { categoryId = ViewBag.CategoryId, sortOrder = "name_desc" }, new { @class = ViewBag.SortOrder == "name_desc" ? "sort-link active" : "sort-link" })
+        <span class="sort-separator">|</span>
+        @Html.ActionLink("Giá tăng dần", "ProductsByCategory", new { categoryId = ViewBag.CategoryId, sortOrder = "price_asc" }, new { @class = ViewBag.SortOrder == "price_asc" ? "sort-link active" : "sort-link" })
+        <span class="sort-separator">|</span>
+        @Html.ActionLink("Giá giảm dần", "ProductsByCategory", new { categoryId = ViewBag.CategoryId, sortOrder = "price_desc" }, new { @class = ViewBag.SortOrder == "price_desc" ? "sort-link active" : "sort-link" })
+    </div>
+
+    @if (Model != null && Model.Any())
+    {
+        <div class="product-grid">
+            @foreach (var product in Model)
+            {
+                <div class="lproduct-item">
+                    <div class="product-image-wrapper">
+                        @if (!string.IsNullOrEmpty(product.ProductImage))
+                        {
+                            <img src="@Url.Content(product.ProductImage)" alt="@product.ProductName" />
+                        }
+                        else
+                        {
+                            <div class="no-image">Không có ảnh</div>
+                        }
+                    </div>
+                    <div class="product-info">
+                        <p class="prodName">@product.ProductName</p>
+                        <p class="prodCate">@product.Category.CategoryName</p>
+                        <p class="prodPrice">@product.ProductPrice.ToString("N0") đ</p>
+                        <p class="prodSale">Tồn: @(product.ProDetails != null ? product.ProDetails.Sum(pd => pd.RemainQuantity) : 0)</p>
+                        <div class="product-actions">
+                            @Html.ActionLink("Xem chi tiết", "ProductDetails", "Home", new { id = product.ProductID }, new { @class = "btn btn-primary" })
+                            @Html.ActionLink("Mua hàng", "AddToCart", "Cart", new { id = product.ProductID, quantity = 1 }, new { @class = "btn btn-success" })
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+        <div class="pagination-container">
+            @Html.PagedListPager(Model, page => Url.Action("ProductsByCategory", new { page, categoryId = ViewBag.CategoryId, sortOrder = ViewBag.SortOrder }))
+        </div>
+    }
+    else
+    {
+        <p class="no-products">Không tìm thấy sản phẩm nào trong danh mục này.</p>
+    }
+</div>
+

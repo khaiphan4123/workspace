@@ -1,0 +1,10 @@
+@{
+    ViewBag.Title = "Cảm ơn";
+    Layout = "~/Views/Shared/_MasterLayout.cshtml";
+}
+
+<h2>Đặt hàng thành công</h2>
+<p>Cảm ơn bạn đã mua hàng. Mã đơn hàng của bạn: <strong>@ViewBag.OrderId</strong>.</p>
+@Html.ActionLink("Tiếp tục mua sắm", "Index", "Home", null, new { @class = "btn btn-primary" })
+
+

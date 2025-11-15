@@ -1,0 +1,107 @@
+@model DH171095.Models.ViewModal.CheckoutVM
+
+@{
+    ViewBag.Title = "Thanh toán";
+    Layout = "~/Views/Shared/_MasterLayout.cshtml";
+}
+
+<link href="~/Content/myStyle/CustomerHome.css" rel="stylesheet" />
+
+<div class="checkout-page">
+    <h2 class="checkout-title">Thanh toán</h2>
+
+    @using (Html.BeginForm("ProcessCheckout", "Checkout", FormMethod.Post, new { @class = "checkout-form" }))
+    {
+        @Html.AntiForgeryToken()
+        @Html.ValidationSummary(true, "", new { @class = "text-danger validation-summary" })
+        
+        <div class="checkout-container">
+            <div class="checkout-shipping-section">
+                <div class="checkout-section-header">
+                    <h4>Thông tin giao hàng</h4>
+                </div>
+                
+                <div class="checkout-form-content">
+                    @if (ViewBag.CustomerName != null)
+                    {
+                        <div class="form-group">
+                            <label class="form-label">Họ tên:</label>
+                            <input type="text" class="form-control readonly-field" value="@ViewBag.CustomerName" readonly />
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Email:</label>
+                            <input type="text" class="form-control readonly-field" value="@ViewBag.CustomerEmail" readonly />
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Số điện thoại:</label>
+                            <input type="text" class="form-control readonly-field" value="@ViewBag.CustomerPhone" readonly />
+                        </div>
+                    }
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.AddressDelivery, new { @class = "form-label" })
+                        @Html.TextBoxFor(m => m.AddressDelivery, new { @class = "form-control", placeholder = "Nhập địa chỉ giao hàng" })
+                        @Html.ValidationMessageFor(m => m.AddressDelivery, "", new { @class = "text-danger" })
+                    </div>
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Note, new { @class = "form-label" })
+                        @Html.TextAreaFor(m => m.Note, new { @class = "form-control", rows = 4, placeholder = "Ghi chú (không bắt buộc)" })
+                        @Html.ValidationMessageFor(m => m.Note, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+            
+            <div class="checkout-summary-section">
+                <div class="checkout-section-header">
+                    <h4>Tóm tắt đơn hàng</h4>
+                </div>
+                
+                <div class="checkout-summary-content">
+                    @{
+                        var cart = ((DH171095.Models.ViewModal.Cart)Session["Cart"]);
+                        if (cart != null && cart.Items.Any())
+                        {
+                            <table class="table checkout-table">
+                                <thead>
+                                    <tr>
+                                        <th>Sản phẩm</th>
+                                        <th class="text-center">SL</th>
+                                        <th class="text-right">Đơn giá</th>
+                                        <th class="text-right">Thành tiền</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var item in cart.Items)
+                                    {
+                                        <tr>
+                                            <td class="product-name-cell">@item.ProductName</td>
+                                            <td class="text-center">@item.Quantity</td>
+                                            <td class="text-right">@item.UnitPrice.ToString("N0") đ</td>
+                                            <td class="text-right">@item.TotalPrice.ToString("N0") đ</td>
+                                        </tr>
+                                    }
+                                    <tr class="checkout-total-row">
+                                        <td colspan="3" class="text-right"><strong>Tổng cộng:</strong></td>
+                                        <td class="text-right checkout-total-amount">@cart.TotalValue().ToString("N0") đ</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            
+                            <div class="checkout-actions">
+                                <button type="submit" class="btn btn-primary checkout-submit-btn">Đặt hàng</button>
+                                @Html.ActionLink("Quay lại giỏ hàng", "Index", "Cart", null, new { @class = "btn btn-secondary checkout-back-btn" })
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="empty-cart-message">
+                                <p>Giỏ hàng trống</p>
+                                @Html.ActionLink("Quay lại giỏ hàng", "Index", "Cart", null, new { @class = "btn btn-primary" })
+                            </div>
+                        }
+                    }
+                </div>
+            </div>
+        </div>
+    }
+</div>
+

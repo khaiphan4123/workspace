@@ -1,0 +1,41 @@
+@model DH171095.Models.ViewModal.HomeProductVM
+
+<link href="~/Content/myStyle/CustomerHome.css" rel="stylesheet" />
+
+@if(Model.NewProducts != null && Model.NewProducts.Any())
+{
+    <section class="container-fluid listProduct">
+        <h2>Sản phẩm mới</h2>
+        <div class="product-grid new-products-grid">
+            @foreach(var product in Model.NewProducts)
+            {
+                <div class="lproduct-item">
+                    <div class="product-image-wrapper">
+                        <a href="@Url.Action("ProductDetails", "Home", new {id = product.ProductID})">
+                            @if (!string.IsNullOrEmpty(product.ProductImage))
+                            {
+                                <img src="@Url.Content(product.ProductImage)" alt="@product.ProductName" />
+                            }
+                            else
+                            {
+                                <div class="no-image">Không có ảnh</div>
+                            }
+                        </a>
+                    </div>
+                    <div class="product-info">
+                        <p class="prodPrice">@product.ProductPrice.ToString("N0") đ</p>
+                        <p class="prodName">@product.ProductName</p>
+                        <p class="prodSale">Đã bán:&nbsp; @(product.ProDetails != null ? product.ProDetails.Select(pd => pd.OrderDetails.Count).DefaultIfEmpty(0).Sum() : 0)</p>
+                        <p>@Html.ActionLink("Mua hàng", "AddToCart", "Cart", new { id = product.ProductID, quantity = 1 }, new { @class = "btn btn-success btn-sm" })</p>
+                    </div>
+                </div>
+            }
+        </div>
+    </section>
+}
+else
+{
+    <p>Không tìm thấy sản phẩm nào phù hợp</p>
+}
+
+

@@ -1,0 +1,386 @@
+@model DH171095.Models.ViewModal.ProductDetailsVM
+@{
+    ViewBag.Title = "Chi tiết sản phẩm";
+    Layout = "~/Views/Shared/_MasterLayout.cshtml";
+}
+
+<style>
+    .product-detail-container {
+        padding: 30px 20px;
+    }
+    
+    .product-image-section {
+        background-color: #f9f9f9;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        padding: 20px;
+        text-align: center;
+    }
+    
+    .product-image-wrapper-large {
+        width: 100%;
+        height: 400px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: #fff;
+        border: 1px solid #eee;
+        border-radius: 4px;
+        margin-bottom: 15px;
+        overflow: hidden;
+    }
+    
+    .product-image-wrapper-large img {
+        max-width: 100%;
+        max-height: 100%;
+        width: auto;
+        height: auto;
+        object-fit: contain;
+    }
+    
+    .product-info-section {
+        background-color: #f9f9f9;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        padding: 25px;
+    }
+    
+    .product-title {
+        font-size: 1.8rem;
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 15px;
+    }
+    
+    .product-category {
+        color: #666;
+        font-size: 0.95rem;
+        margin-bottom: 20px;
+    }
+    
+    .product-price-large {
+        font-size: 1.8rem;
+        font-weight: 600;
+        color: #333;
+        margin: 20px 0;
+    }
+    
+    .product-description {
+        background-color: #fff;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        padding: 15px;
+        margin: 20px 0;
+        line-height: 1.6;
+        color: #555;
+    }
+    
+    .product-stats {
+        display: flex;
+        gap: 30px;
+        margin: 20px 0;
+        padding: 15px;
+        background-color: #fff;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+    }
+    
+    .product-stat-item {
+        text-align: center;
+    }
+    
+    .product-stat-label {
+        color: #666;
+        font-size: 0.9rem;
+        margin-bottom: 5px;
+    }
+    
+    .product-stat-value {
+        font-size: 1.2rem;
+        font-weight: 600;
+        color: #333;
+    }
+    
+    .purchase-section {
+        background-color: #f9f9f9;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        padding: 20px;
+        position: sticky;
+        top: 20px;
+    }
+    
+    .quantity-input-group {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin: 20px 0;
+    }
+    
+    .quantity-input {
+        width: 80px;
+        padding: 8px;
+        text-align: center;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+    }
+    
+    .estimated-total {
+        background-color: #fff;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        padding: 15px;
+        margin: 20px 0;
+        text-align: center;
+    }
+    
+    .estimated-total-label {
+        color: #666;
+        font-size: 0.9rem;
+        margin-bottom: 5px;
+    }
+    
+    .estimated-total-value {
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: #333;
+    }
+    
+    .add-to-cart-btn {
+        width: 100%;
+        padding: 12px;
+        font-size: 1rem;
+        margin-top: 15px;
+    }
+</style>
+
+<div class="container product-detail-container">
+    <div class="row">
+        <!-- Ảnh sản phẩm -->
+        <div class="col-md-5">
+            <div class="product-image-section">
+                <div class="product-image-wrapper-large">
+                    @if (!string.IsNullOrEmpty(Model.product.ProductImage))
+                    {
+                        <img src="@Url.Content(Model.product.ProductImage)" alt="@Model.product.ProductName" />
+                    }
+                    else
+                    {
+                        <div class="text-muted">Không có ảnh</div>
+                    }
+                </div>
+            </div>
+        </div>
+        
+        <!-- Thông tin sản phẩm -->
+        <div class="col-md-4">
+            <div class="product-info-section">
+                <h1 class="product-title">@Model.product.ProductName</h1>
+                <div class="product-category">Danh mục: @Model.product.Category.CategoryName</div>
+                
+                <div class="product-price-large">@Model.product.ProductPrice.ToString("N0") đ</div>
+                
+                <div class="product-stats">
+                    <div class="product-stat-item">
+                        <div class="product-stat-label">Số lượng tồn</div>
+                        <div class="product-stat-value">@(Model.product.ProDetails != null ? Model.product.ProDetails.Sum(pd => pd.RemainQuantity) : 0)</div>
+                    </div>
+                    <div class="product-stat-item">
+                        <div class="product-stat-label">Đã bán</div>
+                        <div class="product-stat-value">@(Model.product.ProDetails != null ? Model.product.ProDetails.Sum(pd => pd.SoldQuantity) : 0)</div>
+                    </div>
+                </div>
+                
+                @if (!string.IsNullOrEmpty(Model.product.ProductDescription))
+                {
+                    <div class="product-description">
+                        <strong>Mô tả:</strong><br />
+                        @Model.product.ProductDescription
+                    </div>
+                }
+            </div>
+        </div>
+        
+        <!-- Mua hàng -->
+        <div class="col-md-3">
+            <div class="purchase-section">
+                <h4 style="margin-bottom: 20px;">Mua hàng</h4>
+                
+                @using (Html.BeginForm("AddToCart", "Cart", FormMethod.Post))
+                {
+                    <div class="quantity-input-group">
+                        <label style="margin: 0;">Số lượng:</label>
+                        @Html.TextBoxFor(model => model.quantity, new { @class = "form-control quantity-input", @type = "number", @min = 1, @max = Model.product.ProDetails != null ? Model.product.ProDetails.Sum(pd => pd.RemainQuantity) : 1, @id = "quantityInput" })
+                    </div>
+                    
+                    <div class="estimated-total">
+                        <div class="estimated-total-label">Tạm tính</div>
+                        <div class="estimated-total-value" id="estimatedTotal">@Model.estimatedValue.ToString("N0") đ</div>
+                    </div>
+                    
+                    <input type="hidden" name="id" value="@Model.product.ProductID" />
+                    <input type="hidden" name="quantity" id="hiddenQuantity" value="@Model.quantity" />
+                    <button type="submit" class="btn btn-primary add-to-cart-btn">Thêm vào giỏ hàng</button>
+                }
+            </div>
+        </div>
+    </div>
+    
+    <!-- Sản phẩm tương tự -->
+    <div class="row" style="margin-top: 40px;">
+        <div class="col-md-12">
+            @Html.Partial("_PVRelatedProduct", Model)
+        </div>
+    </div>
+    
+    <!-- Sản phẩm bán chạy -->
+    <div class="row" style="margin-top: 40px;">
+        <div class="col-md-12">
+            @Html.Partial("_PVTopProduct", Model)
+        </div>
+    </div>
+</div>
+
+<script>
+    // Update estimated total when quantity changes
+    (function() {
+        'use strict';
+        
+        // Wait for DOM to be ready
+        function init() {
+            try {
+                // Get unit price from model - ensure it's a number
+                var unitPriceRaw = @Model.product.ProductPrice;
+                var unitPrice = parseFloat(unitPriceRaw);
+                
+                // Validate unitPrice
+                if (isNaN(unitPrice) || unitPrice <= 0) {
+                    // Try to calculate from initial display
+                    var initialDisplay = document.getElementById('estimatedTotal');
+                    if (initialDisplay) {
+                        var initialText = initialDisplay.textContent || initialDisplay.innerText || '';
+                        var initialValue = parseFloat(initialText.replace(/[^\d]/g, '')) || 0;
+                        var initialQuantity = parseInt('@Model.quantity') || 1;
+                        if (initialValue > 0 && initialQuantity > 0) {
+                            unitPrice = initialValue / initialQuantity;
+                        }
+                    }
+                }
+                
+                var quantityInput = document.getElementById('quantityInput');
+                var hiddenQuantityInput = document.getElementById('hiddenQuantity');
+                var estimatedTotalElement = document.getElementById('estimatedTotal');
+                var maxQuantity = @(Model.product.ProDetails != null ? Model.product.ProDetails.Sum(pd => pd.RemainQuantity) : 1);
+                
+                if (!quantityInput || !estimatedTotalElement) {
+                    console.error('Required elements not found');
+                    return;
+                }
+                
+                if (isNaN(unitPrice) || unitPrice <= 0) {
+                    console.error('Invalid unit price:', unitPrice);
+                    return;
+                }
+                
+                function formatNumber(num) {
+                    var numStr = Math.round(num).toString();
+                    return numStr.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+                }
+                
+                var lastQuantity = parseInt(quantityInput.value) || 1;
+                
+                function updateTotal() {
+                    try {
+                        var quantity = parseInt(quantityInput.value) || 1;
+                        
+                        // Only update if quantity actually changed
+                        if (quantity === lastQuantity) {
+                            return;
+                        }
+                        lastQuantity = quantity;
+                        
+                        // Validate quantity
+                        if (quantity < 1) {
+                            quantity = 1;
+                            quantityInput.value = 1;
+                            lastQuantity = 1;
+                        }
+                        if (quantity > maxQuantity) {
+                            quantity = maxQuantity;
+                            quantityInput.value = maxQuantity;
+                            lastQuantity = maxQuantity;
+                        }
+                        
+                        // Calculate total
+                        var total = unitPrice * quantity;
+                        
+                        // Update display with Vietnamese format
+                        if (estimatedTotalElement) {
+                            estimatedTotalElement.textContent = formatNumber(total) + ' đ';
+                        }
+                        
+                        // Update hidden input for form submission
+                        if (hiddenQuantityInput) {
+                            hiddenQuantityInput.value = quantity;
+                        }
+                    } catch (e) {
+                        console.error('Error in updateTotal:', e);
+                    }
+                }
+                
+                // Add all possible event listeners for number input
+                quantityInput.addEventListener('input', updateTotal);
+                quantityInput.addEventListener('change', updateTotal);
+                quantityInput.addEventListener('keyup', updateTotal);
+                quantityInput.addEventListener('keydown', updateTotal);
+                quantityInput.addEventListener('blur', updateTotal);
+                quantityInput.addEventListener('click', updateTotal);
+                quantityInput.addEventListener('mouseup', updateTotal);
+                
+                // Also listen for mouseup on the document to catch spinner button clicks
+                document.addEventListener('mouseup', function() {
+                    setTimeout(updateTotal, 10);
+                });
+                
+                // Use MutationObserver to watch for value changes
+                var observer = new MutationObserver(function(mutations) {
+                    updateTotal();
+                });
+                
+                // Watch for attribute changes (value might change via JS)
+                observer.observe(quantityInput, {
+                    attributes: true,
+                    attributeFilter: ['value']
+                });
+                
+                // Also poll for changes (fallback for spinner buttons)
+                var pollInterval = setInterval(function() {
+                    var currentQuantity = parseInt(quantityInput.value) || 1;
+                    if (currentQuantity !== lastQuantity) {
+                        updateTotal();
+                    }
+                }, 100);
+                
+                // Clean up on page unload
+                window.addEventListener('beforeunload', function() {
+                    clearInterval(pollInterval);
+                    observer.disconnect();
+                });
+                
+                // Update on page load
+                updateTotal();
+            } catch (e) {
+                console.error('Error initializing estimated total:', e);
+            }
+        }
+        
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', init);
+        } else {
+            init();
+        }
+    })();
+</script>
+
+
+

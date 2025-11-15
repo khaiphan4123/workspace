@@ -1,0 +1,56 @@
+@model DH171095.Models.Product
+
+<dl class="dl-horizontal">
+    <dt>
+        Tên sản phẩm
+    </dt>
+    <dd>
+        @Html.DisplayFor(model => model.ProductName)
+    </dd>
+
+    <dt>
+        Danh mục
+    </dt>
+    <dd>
+        @Html.DisplayFor(model => model.Category.CategoryName)
+    </dd>
+
+    <dt>
+        Giá
+    </dt>
+    <dd>
+        @Html.DisplayFor(model => model.ProductPrice)
+    </dd>
+
+    <dt>
+        Mô tả
+    </dt>
+    <dd>
+        @Html.DisplayFor(model => model.ProductDescription)
+    </dd>
+
+    <dt>
+        Hình ảnh
+    </dt>
+    <dd>
+        @if (!string.IsNullOrEmpty(Model.ProductImage))
+        {
+            <img src="@Url.Content(Model.ProductImage)" alt="@Model.ProductName" style="max-height: 200px;" />
+        }
+    </dd>
+
+    <dt>
+        Số lượng tồn
+    </dt>
+    <dd>
+        @(Model.ProDetails != null ? Model.ProDetails.Sum(pd => pd.RemainQuantity) : 0)
+    </dd>
+
+    <dt>
+        Số lượng đã bán
+    </dt>
+    <dd>
+        @(Model.ProDetails != null ? Model.ProDetails.Sum(pd => pd.SoldQuantity) : 0)
+    </dd>
+</dl>
+

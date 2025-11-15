@@ -1,0 +1,66 @@
+@model IEnumerable<DH171095.Models.Order>
+
+@{
+    ViewBag.Title = "Quản lý đơn hàng";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+    
+    var statusList = new List<SelectListItem>
+    {
+        new SelectListItem { Text = "Chờ xử lý", Value = "Chờ xử lý" },
+        new SelectListItem { Text = "Đang xử lý", Value = "Đang xử lý" },
+        new SelectListItem { Text = "Đã thanh toán", Value = "Đã thanh toán" },
+        new SelectListItem { Text = "Hoàn thành", Value = "Hoàn thành" },
+        new SelectListItem { Text = "Đã hủy", Value = "Đã hủy" },
+    };
+}
+
+<h2>Quản lý đơn hàng</h2>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success" style="background-color: #d4edda; border-color: #c3e6cb; color: #155724; padding: 10px; border-radius: 4px; margin-bottom: 20px;">
+        @TempData["SuccessMessage"]
+    </div>
+}
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Mã đơn hàng</th>
+            <th>Khách hàng</th>
+            <th>Ngày đặt</th>
+            <th>Tổng tiền</th>
+            <th>Trạng thái</th>
+            <th>Địa chỉ giao hàng</th>
+            <th>Thao tác</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.OrderID</td>
+                <td>@item.Customer.CustomerName</td>
+                <td>@item.OrderDate.ToString("dd/MM/yyyy HH:mm")</td>
+                <td>@item.TotalAmount.ToString("N0") đ</td>
+                <td>
+                    @using (Html.BeginForm("UpdateStatus", "Orders", FormMethod.Post, new { @class = "status-update-form", style = "display: inline-block;" }))
+                    {
+                        @Html.Hidden("orderId", item.OrderID)
+                        @Html.DropDownList("status", statusList.Select(s => new SelectListItem 
+                        { 
+                            Text = s.Text, 
+                            Value = s.Value, 
+                            Selected = s.Value == item.PaymentStatus 
+                        }), new { @class = "form-control status-select", onchange = "this.form.submit();" })
+                    }
+                </td>
+                <td>@item.AddressDelivery</td>
+                <td>
+                    @Html.ActionLink("Chi tiết", "Details", new { id = item.OrderID }, new { @class = "btn btn-primary btn-sm" })
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+

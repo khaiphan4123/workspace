@@ -1,0 +1,40 @@
+@model DH171095.Models.ViewModal.LoginVM
+@{
+    Layout = "~/Views/Shared/_MasterLayout.cshtml";
+}
+
+<link href="~/Content/myStyle/CustomerHome.css" rel="stylesheet" />
+
+<div class="account-page">
+    <div class="account-container">
+        <h2 class="account-title">Đăng nhập</h2>
+        
+        @using (Html.BeginForm("Login", "Account", FormMethod.Post, new { @class = "account-form" }))
+        {
+            @Html.AntiForgeryToken()
+            @Html.ValidationSummary(true, "", new { @class = "text-danger validation-summary" })
+            
+            <div class="form-group">
+                @Html.LabelFor(model => model.UserName, new { @class = "form-label" })
+                @Html.TextBoxFor(model => model.UserName, new { @class = "form-control", placeholder = "Nhập tên đăng nhập" })
+                @Html.ValidationMessageFor(model => model.UserName, "", new { @class = "text-danger" })
+            </div>
+            
+            <div class="form-group">
+                @Html.LabelFor(model => model.Password, new { @class = "form-label" })
+                @Html.PasswordFor(model => model.Password, new { @class = "form-control", placeholder = "Nhập mật khẩu" })
+                @Html.ValidationMessageFor(model => model.Password, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="form-group">
+                <input type="submit" value="Đăng nhập" class="btn btn-primary account-submit-btn" />
+            </div>
+            
+            <div class="account-footer">
+                <p>Bạn chưa có tài khoản? <a href="@Url.Action("Register", "Account")" class="account-link">Đăng ký ngay</a></p>
+            </div>
+        }
+    </div>
+</div>
+
+

@@ -1,0 +1,45 @@
+@model DH171095.Models.ViewModal.ProductDetailsVM
+@using PagedList.Mvc
+
+<link href="~/Content/myStyle/CustomerHome.css" type="text/css" rel="stylesheet" />
+
+@if (Model.TopProducts != null && Model.TopProducts.Any())
+{
+    <section class="container-fluid">
+        <h3 style="text-align: center; margin-bottom: 25px; color: #333; font-weight: 600;">Sản phẩm bán chạy</h3>
+        <div class="product-grid">
+            @foreach (var product in Model.TopProducts)
+            {
+                <div class="lproduct-item">
+                    <div class="product-image-wrapper">
+                        <a href="@Url.Action("ProductDetails", "Home", new {id = product.ProductID})">
+                            @if (!string.IsNullOrEmpty(product.ProductImage))
+                            {
+                                <img src="@Url.Content(product.ProductImage)" alt="@product.ProductName" />
+                            }
+                            else
+                            {
+                                <div class="no-image">Không có ảnh</div>
+                            }
+                        </a>
+                    </div>
+                    <div class="product-info">
+                        <p class="prodPrice">@product.ProductPrice.ToString("N0") đ</p>
+                        <p class="prodName">@product.ProductName</p>
+                        <p>@Html.ActionLink("Mua hàng", "AddToCart", "Cart", new { id = product.ProductID, quantity = 1 }, new { @class = "btn btn-success btn-sm" })</p>
+                    </div>
+                </div>
+            }
+        </div>
+    </section>
+    <div class="pagination-container">
+        @Html.PagedListPager(Model.TopProducts, page => Url.Action("ProductDetails", new
+        {
+           id = Model.product.ProductID,
+           quantity = Model.quantity,
+           page
+        }))
+    </div>
+}
+
+

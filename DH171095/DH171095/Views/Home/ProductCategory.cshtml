@@ -1,0 +1,58 @@
+@model PagedList.IPagedList<DH171095.Models.Product>
+@using PagedList.Mvc
+
+@{
+    ViewBag.Title = "Danh mục sản phẩm";
+}
+
+<h2>@(ViewBag.CategoryName != null ? ViewBag.CategoryName : "Tất cả sản phẩm")</h2>
+
+@using (Html.BeginForm("ProductCategory", "Home", FormMethod.Get))
+{
+    <input type="hidden" name="categoryId" value="@ViewBag.CategoryId" />
+    <div class="form-group">
+        <input type="text" name="searchTerm" value="@ViewBag.SearchTerm" placeholder="Tìm kiếm..." class="form-control" />
+        <input type="number" name="minPrice" value="@ViewBag.MinPrice" placeholder="Giá tối thiểu" class="form-control" />
+        <input type="number" name="maxPrice" value="@ViewBag.MaxPrice" placeholder="Giá tối đa" class="form-control" />
+        <button type="submit" class="btn btn-primary">Tìm kiếm</button>
+    </div>
+    <div class="form-group">
+        @Html.ActionLink("Tên A-Z", "ProductCategory", new { categoryId = ViewBag.CategoryId, searchTerm = ViewBag.SearchTerm, minPrice = ViewBag.MinPrice, maxPrice = ViewBag.MaxPrice, sortOrder = "name_asc" }) |
+        @Html.ActionLink("Tên Z-A", "ProductCategory", new { categoryId = ViewBag.CategoryId, searchTerm = ViewBag.SearchTerm, minPrice = ViewBag.MinPrice, maxPrice = ViewBag.MaxPrice, sortOrder = "name_desc" }) |
+        @Html.ActionLink("Giá tăng dần", "ProductCategory", new { categoryId = ViewBag.CategoryId, searchTerm = ViewBag.SearchTerm, minPrice = ViewBag.MinPrice, maxPrice = ViewBag.MaxPrice, sortOrder = "price_asc" }) |
+        @Html.ActionLink("Giá giảm dần", "ProductCategory", new { categoryId = ViewBag.CategoryId, searchTerm = ViewBag.SearchTerm, minPrice = ViewBag.MinPrice, maxPrice = ViewBag.MaxPrice, sortOrder = "price_desc" })
+    </div>
+}
+
+@if (Model != null && Model.Any())
+{
+    <div class="row">
+        @foreach (var product in Model)
+        {
+            <div class="col-md-4" style="margin-bottom: 20px;">
+                <div class="card">
+                    @if (!string.IsNullOrEmpty(product.ProductImage))
+                    {
+                        <img src="@Url.Content(product.ProductImage)" class="card-img-top" alt="@product.ProductName" style="max-height: 200px; object-fit: cover;" />
+                    }
+                    <div class="card-body">
+                        <h5 class="card-title">@product.ProductName</h5>
+                        <p class="card-text">@product.Category.CategoryName</p>
+                        <p class="card-text"><strong>@product.ProductPrice.ToString("N0") đ</strong></p>
+                        <p class="card-text">Tồn: @(product.ProDetails != null ? product.ProDetails.Sum(pd => pd.RemainQuantity) : 0)</p>
+                        @Html.ActionLink("Xem chi tiết", "ProductDetails", "Home", new { id = product.ProductID }, new { @class = "btn btn-primary" })
+                        @Html.ActionLink("Mua hàng", "AddToCart", "Cart", new { id = product.ProductID, quantity = 1 }, new { @class = "btn btn-success" })
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+    <div>
+        @Html.PagedListPager(Model, page => Url.Action("ProductCategory", new { page, categoryId = ViewBag.CategoryId, searchTerm = ViewBag.SearchTerm, minPrice = ViewBag.MinPrice, maxPrice = ViewBag.MaxPrice, sortOrder = ViewBag.SortOrder }))
+    </div>
+}
+else
+{
+    <p>Không tìm thấy sản phẩm nào.</p>
+}
+

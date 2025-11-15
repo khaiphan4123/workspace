@@ -1,0 +1,37 @@
+@{
+    ViewBag.Title = "Đăng nhập Admin";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link href="~/Content/myStyle/CustomerHome.css" rel="stylesheet" />
+
+<div class="account-page admin-login-page">
+    <div class="account-container admin-login-container">
+        <h2 class="account-title">Đăng nhập Quản trị</h2>
+        
+        @using (Html.BeginForm("Login", "Account", new { area = "Admin" }, FormMethod.Post, new { @class = "account-form" }))
+        {
+            @Html.AntiForgeryToken()
+            @Html.ValidationSummary(true, "", new { @class = "text-danger validation-summary" })
+            
+            <div class="form-group">
+                <label class="form-label">Tên đăng nhập:</label>
+                <input type="text" name="username" class="form-control" placeholder="Nhập tên đăng nhập" required />
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">Mật khẩu:</label>
+                <input type="password" name="password" class="form-control" placeholder="Nhập mật khẩu" required />
+            </div>
+            
+            <div class="form-group">
+                <button type="submit" class="btn btn-primary account-submit-btn">Đăng nhập</button>
+            </div>
+            
+            <div class="account-footer">
+                <p>@Html.ActionLink("Về trang chủ", "Index", "Home", new { area = "" }, new { @class = "account-link" })</p>
+            </div>
+        }
+    </div>
+</div>
+

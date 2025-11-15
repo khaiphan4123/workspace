@@ -1,0 +1,119 @@
+@model DH171095.Models.ViewModal.Cart
+
+@{
+    Layout = "~/Views/Shared/_MasterLayout.cshtml";
+}
+
+<link href="~/Content/myStyle/CustomerHome.css" rel="stylesheet" />
+
+<script language="JavaScript">
+    function cartUpdateQuantity(id, newQuantity) {
+        if (newQuantity < 0) {
+            newQuantity = 0;
+        }
+        const form = document.createElement("form");
+        form.method = 'post';
+        form.action = '@Url.Action("UpdateQuantity", "Cart")';
+
+        const idInput = document.createElement('input');
+        idInput.type = 'hidden';
+        idInput.name = 'id';
+        idInput.value = id;
+        form.appendChild(idInput);
+
+        const quantityInput = document.createElement('input');
+        quantityInput.type = 'hidden';
+        quantityInput.name = 'quantity';
+        quantityInput.value = newQuantity;
+        form.appendChild(quantityInput);
+
+        document.body.appendChild(form);
+        form.submit();
+    }
+</script>
+<script src="https://kit.fontawesome.com/9c0305126a.js" crossorigin="anonymous"></script>
+
+<div class="cart-page">
+    <h2 class="cart-title">GIỎ HÀNG</h2>
+    
+    @if (!Model.Items.Any())
+    {
+        <div class="empty-cart">
+            <p>Bạn chưa có sản phẩm nào trong giỏ hàng.</p>
+            @Html.ActionLink("Tiếp tục mua hàng", "Index", "Home", null, new { @class = "btn btn-primary" })
+        </div>
+    }
+    else
+    {
+        <div class="cart-container">
+            <div class="cart-items-section">
+                <table class="table cart-table">
+                    <thead>
+                        <tr>
+                            <th colspan="2">Sản phẩm</th>
+                            <th>Số lượng</th>
+                            <th>Đơn giá</th>
+                            <th>Thành tiền</th>
+                            <th>
+                                <a href="@Url.Action("ClearCart", "Cart")" class="clear-cart-link" title="Xóa tất cả mặt hàng trong giỏ" onclick="return confirm('Bạn có chắc muốn xóa tất cả sản phẩm trong giỏ hàng?');">
+                                    <i class="fa-solid fa-trash"></i>
+                                </a>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.Items)
+                        {
+                            <tr>
+                                <td class="product-image-cell">
+                                    <div class="cart-product-image">
+                                        @if (!string.IsNullOrEmpty(item.ProductImage))
+                                        {
+                                            <img src="@Url.Content(item.ProductImage)" alt="@item.ProductName" />
+                                        }
+                                        else
+                                        {
+                                            <div class="no-image">Không có ảnh</div>
+                                        }
+                                    </div>
+                                </td>
+                                <td class="product-name-cell">
+                                    <strong>@item.ProductName</strong>
+                                </td>
+                                <td class="quantity-cell">
+                                    <div class="quantity-controls">
+                                        <button type="button" class="qty-btn qty-minus" onclick="cartUpdateQuantity(@item.ProductID, @item.Quantity - 1)">-</button>
+                                        <input type="number" id="qty-@item.ProductID" value="@item.Quantity" min="0" class="qty-input" readonly />
+                                        <button type="button" class="qty-btn qty-plus" onclick="cartUpdateQuantity(@item.ProductID, @item.Quantity + 1)">+</button>
+                                    </div>
+                                </td>
+                                <td class="unit-price-cell">@item.UnitPrice.ToString("N0") đ</td>
+                                <td class="total-price-cell">@item.TotalPrice.ToString("N0") đ</td>
+                                <td class="remove-cell">
+                                    <a href="@Url.Action("RemoveFromCart", "Cart", new {id = item.ProductID })" class="remove-item-link" onclick="return confirm('Bạn có chắc muốn xóa sản phẩm này?');">
+                                        <i class="fa-solid fa-trash"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="cart-summary-section">
+                <div class="cart-summary">
+                    <div class="summary-row">
+                        <strong>Tổng giá trị:</strong>
+                        <span class="product-price total-value">@Model.TotalValue().ToString("N0") đ</span>
+                    </div>
+                    <div class="summary-actions">
+                        @Html.ActionLink("Thanh toán", "Index", "Checkout", null, new { @class = "btn btn-danger checkout-btn" })
+                        @Html.ActionLink("Tiếp tục mua hàng", "Index", "Home", null, new { @class = "btn btn-primary continue-btn" })
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+
